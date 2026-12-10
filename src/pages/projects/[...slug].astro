@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BackLink from '../../components/BackLink.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
+import PdfEmbed from '../../components/PdfEmbed.astro';
 import { formatDate } from '../../utils/date';
 import { getPublished } from '../../utils/collections';
 
@@ -49,6 +50,9 @@ const dateStr = formatDate(project.data.pubDate);
     <div class="prose">
       <Content />
     </div>
+    {project.data.document && (
+      <PdfEmbed label={project.data.document.label} src={project.data.document.src} />
+    )}
   </article>
 </BaseLayout>
 
