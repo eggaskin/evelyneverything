@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import ProjectLinks from './ProjectLinks.astro';
 import { url } from '../utils/url';
 import { formatDate } from '../utils/date';
@@ -10,7 +12,7 @@ interface Props {
   slug: string;
   tags?: string[];
   links?: { label: string; url: string }[];
-  image?: string;
+  image?: ImageMetadata;
   compact?: boolean;
 }
 
@@ -23,7 +25,7 @@ const dateStr = formatDate(pubDate, 'month');
   <a href={url(`/projects/${slug}`)} class="card-link">
     {image && (
       <div class="card-image">
-        <img src={url(image)} alt={title} loading="lazy" />
+        <Image src={image} alt={title} width={800} />
       </div>
     )}
     <div class="card-content">

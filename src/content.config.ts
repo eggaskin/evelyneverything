@@ -16,7 +16,7 @@ const blog = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ base: 'projects', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
@@ -26,7 +26,8 @@ const projects = defineCollection({
       label: z.string(),
       url: z.string(),
     })).optional(),
-    image: z.string().optional(),
+    // Path relative to the markdown file, e.g. ./images/name.png; optimized at build time.
+    image: image().optional(),
     draft: z.boolean().optional(),
   }),
 });
