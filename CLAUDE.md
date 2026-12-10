@@ -49,6 +49,8 @@ npm run preview   # serve the production build
 - Don't rename existing content files: file names are public URLs.
 - Project images go in `projects/images/` and are referenced relative to the markdown: `image: ./images/name.png`.
   Astro optimizes them and fails the build on a bad path. A root path like `/projects/...` only works for files in `public/`.
+- To embed a PDF (paper, poster) below a project write-up, put it in `public/docs/` and add
+  `document: { label: Paper, src: /docs/name.pdf }`. Phones get an "Open as PDF" link instead of the viewer.
 
 ## Development practices
 

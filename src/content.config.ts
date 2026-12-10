@@ -28,6 +28,11 @@ const projects = defineCollection({
     })).optional(),
     // Path relative to the markdown file, e.g. ./images/name.png; optimized at build time.
     image: image().optional(),
+    // A PDF in public/docs/ (e.g. a paper or poster) embedded below the write-up.
+    document: z.object({
+      label: z.string(),
+      src: z.string(),
+    }).optional(),
     draft: z.boolean().optional(),
   }),
 });

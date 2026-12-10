@@ -1,0 +1,57 @@
+---
+import { url } from '../utils/url';
+
+interface Props {
+  label: string;
+  /** Site path of a PDF in public/, e.g. '/docs/paper.pdf'. */
+  src: string;
+}
+
+const { label, src } = Astro.props;
+const href = url(src);
+---
+
+<section class="pdf-embed">
+  <h2>{label}</h2>
+  <object data={href} type="application/pdf" aria-label={label} class="pdf-frame">
+    <p>This browser can't show the PDF here.</p>
+  </object>
+  <a href={href} target="_blank" rel="noopener noreferrer" class="pdf-open">Open {label.toLowerCase()} as PDF &#8599;</a>
+</section>
+
+<style>
+  .pdf-embed {
+    margin-top: 3rem;
+  }
+
+  .pdf-embed h2 {
+    margin-bottom: 1rem;
+  }
+
+  .pdf-frame {
+    display: block;
+    width: 100%;
+    height: min(85vh, 1000px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .pdf-open {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  /* Phone browsers don't render inline PDFs; the link opens their native viewer. */
+  @media (max-width: 600px) {
+    .pdf-frame {
+      display: none;
+    }
+
+    .pdf-open {
+      margin-top: 0;
+    }
+  }
+</style>
