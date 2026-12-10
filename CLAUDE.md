@@ -47,6 +47,8 @@ npm run preview   # serve the production build
 - The frontmatter schema lives in `src/content.config.ts` and is the source of truth.
 - `draft: true` hides an entry everywhere, dev and production: no page, card, or link is generated. Remove the flag to publish.
 - Don't rename existing content files: file names are public URLs.
+- Project images go in `projects/images/` and are referenced relative to the markdown: `image: ./images/name.png`.
+  Astro optimizes them and fails the build on a bad path. A root path like `/projects/...` only works for files in `public/`.
 
 ## Development practices
 
